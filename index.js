@@ -29,7 +29,7 @@ app.get('/sienge/outcome', async (req, res) => {
 app.get('/sienge/income', async (req, res) => {
   try {
     const { start, end } = req.query;
-    const url = `${SIENGE_BASE}/income?startDate=${start}&endDate=${end}&selectionType=P&correctionIndexerId=0&correctionDate=${end}&completedBills=S`;
+    const url = `${SIENGE_BASE}/income?startDate=${start}&endDate=${end}&selectionType=I&correctionIndexerId=0&correctionDate=${end}&completedBills=S`;
     const resp = await fetch(url, { headers: { 'Authorization': `Basic ${CREDS}` } });
     const data = await resp.json();
     res.json(data);
