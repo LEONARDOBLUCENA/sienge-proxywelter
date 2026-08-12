@@ -25,7 +25,21 @@ app.get('/sienge/outcome', async (req, res) => {
   }
 });
 
+// Contas Recebidas: parcelas com baixa (completedBills=S, selectionType=P)
 app.get('/sienge/income', async (req, res) => {
+  try {
+    const { start, end } = req.query;
+    const url = `${SIENGE_BASE}/income?startDate=${start}&endDate=${end}&selectionType=P&correctionIndexerId=0&correctionDate=${end}&completedBills=S`;
+    const resp = await fetch(url, { headers: { 'Authorization': `Basic ${CREDS}` } });
+    const data = await resp.json();
+    res.json(data);
+  } catch(e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Contas a Receber: parcelas em aberto (sem completedBills, selectionType=D)
+app.get('/sienge/areceber', async (req, res) => {
   try {
     const { start, end } = req.query;
     const url = `${SIENGE_BASE}/income?startDate=${start}&endDate=${end}&selectionType=D&correctionIndexerId=0&correctionDate=${end}`;
