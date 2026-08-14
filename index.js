@@ -13,6 +13,7 @@ app.use((req, res, next) => {
   next();
 });
 
+// Contas Pagas
 app.get('/sienge/outcome', async (req, res) => {
   try {
     const { start, end } = req.query;
@@ -25,7 +26,7 @@ app.get('/sienge/outcome', async (req, res) => {
   }
 });
 
-// Contas a Receber: parcelas em aberto por vencimento
+// Contas a Receber
 app.get('/sienge/income', async (req, res) => {
   try {
     const { start, end } = req.query;
@@ -38,11 +39,11 @@ app.get('/sienge/income', async (req, res) => {
   }
 });
 
-// Contas a Receber: parcelas em aberto (sem completedBills, selectionType=D)
-app.get('/sienge/areceber', async (req, res) => {
+// Movimentos bancários avulsos (AV.SN)
+app.get('/sienge/bank-movement', async (req, res) => {
   try {
     const { start, end } = req.query;
-    const url = `${SIENGE_BASE}/income?startDate=${start}&endDate=${end}&selectionType=D&correctionIndexerId=0&correctionDate=${end}`;
+    const url = `${SIENGE_BASE}/bank-movement?startDate=${start}&endDate=${end}&selectionType=M&onlyDetachedMovement=S`;
     const resp = await fetch(url, { headers: { 'Authorization': `Basic ${CREDS}` } });
     const data = await resp.json();
     res.json(data);
